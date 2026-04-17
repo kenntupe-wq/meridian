@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meridian — A Topaz Holdings Division</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f2ec;
+      --cream: #ede9df;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --mid: #3a3530;
+      --muted: #8a8070;
+      --border: rgba(201,168,76,0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 3rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(8px);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--white); }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-parent {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .nav-parent a { color: var(--gold); text-decoration: none; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 3rem 5rem;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 30%, rgba(201,168,76,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 10% 80%, rgba(201,168,76,0.04) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 13vw, 11rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.35s forwards;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--gold);
+    }
+    .hero-sub {
+      margin-top: 2rem;
+      max-width: 520px;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--muted);
+      opacity: 0;
+      animation: fadeUp 0.9s 0.5s forwards;
+    }
+    .hero-ctas {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.65s forwards;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--black);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); }
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--white);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero-stats {
+      position: absolute;
+      right: 3rem;
+      bottom: 5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      text-align: right;
+      opacity: 0;
+      animation: fadeLeft 1s 0.8s forwards;
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.6rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 3rem; border-bottom: 1px solid var(--border); }
+
+    .section-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .section-heading {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1;
+      letter-spacing: 0.03em;
+      margin-bottom: 1.2rem;
+    }
+
+    /* ── WHAT WE DO ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 4rem;
+    }
+    .service-card {
+      background: var(--black);
+      padding: 2.5rem;
+      transition: background 0.25s;
+    }
+    .service-card:hover { background: #121110; }
+    .service-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .service-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+    .service-desc {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .service-tag {
+      display: inline-block;
+      margin-top: 1.2rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.7rem;
+      color: var(--gold);
+    }
+
+    /* ── HOW IT WORKS ── */
+    #how { background: #0d0c0b; }
+    .steps {
+      margin-top: 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid var(--border);
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 80px 1fr 280px;
+      align-items: center;
+      gap: 2rem;
+      padding: 2rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+    .step:last-child { border-bottom: none; }
+    .step:hover { background: rgba(201,168,76,0.03); }
+    .step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--gold);
+      opacity: 0.4;
+    }
+    .step-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.4rem;
+    }
+    .step-desc { font-size: 0.87rem; color: var(--muted); line-height: 1.6; }
+    .step-badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    /* ── WHY MERIDIAN ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .big-quote {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 5vw, 4.5rem);
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+    }
+    .big-quote em { font-style: normal; color: var(--gold); }
+    .why-list {
+      list-style: none;
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .why-list li {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .why-list li::before {
+      content: '→';
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+
+    /* ── TOPAZ STRIP ── */
+    .topaz-strip {
+      background: var(--gold);
+      color: var(--black);
+      padding: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      border-bottom: none;
+    }
+    .topaz-strip h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.05em;
+    }
+    .topaz-strip p {
+      font-size: 0.88rem;
+      margin-top: 0.3rem;
+      opacity: 0.75;
+      max-width: 420px;
+      line-height: 1.55;
+    }
+    .topaz-strip a {
+      flex-shrink: 0;
+      background: var(--black);
+      color: var(--gold);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .topaz-strip a:hover { background: #1a1a1a; }
+
+    /* ── CONTACT ── */
+    #contact { text-align: center; }
+    #contact .section-heading { font-size: clamp(3rem, 7vw, 6rem); }
+    .contact-email {
+      display: inline-block;
+      margin-top: 1.5rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.2rem;
+      transition: border-color 0.2s;
+    }
+    .contact-email:hover { border-color: var(--gold); }
+    .contact-note {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2.5rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+    }
+    .footer-logo span { color: var(--muted); }
+    .footer-copy {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeLeft {
+      from { opacity: 0; transform: translateX(20px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ── CLASSIFIED BANNER ── */
+    .classified-bar {
+      background: rgba(201,168,76,0.06);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      padding: 0.6rem 1.5rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      position: relative;
+      z-index: 99;
+      margin-top: 72px;
+    }
+    .classified-bar strong { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links, .nav-parent { display: none; }
+      section, .hero { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .step { grid-template-columns: 60px 1fr; }
+      .step-badge { display: none; }
+      .two-col { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-stats { display: none; }
+      .topaz-strip { flex-direction: column; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">MERIDI<span>AN</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Mandate</a></li>
+      <li><a href="#how">Protocol</a></li>
+      <li><a href="#why">Principals</a></li>
+      <li><a href="#contact">Inquiry</a></li>
+    </ul>
+    <div class="nav-parent">A <a href="https://topaz-holdings-group.pages.dev/" target="_blank">Topaz Holdings</a> Division</div>
+  </nav>
+
+  <!-- CLASSIFIED BANNER -->
+  <div class="classified-bar">
+    <strong>Notice:</strong> &nbsp;This page is intended for pre-vetted parties only. Unauthorized access is logged, flagged, and forwarded to the appropriate desk.
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-eyebrow">Est. 1947 · Undisclosed Operations · Global Presence</div>
+    <h1 class="hero-title">
+      CERTAIN THINGS<br>
+      REQUIRE <em>DISCRETION.</em><br>
+      WE PROVIDE IT.
+    </h1>
+    <p class="hero-sub">
+      Meridian operates at the intersection of influence, capital, and consequence. Our mandate is broad. Our methods are proprietary. Our results are not discussed publicly.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Submit an Inquiry</a>
+      <a href="#services" class="btn-outline">Our Mandate</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">$2.4T</div>
+        <div class="stat-label">Assets Under Coordination</div>
+      </div>
+      <div>
+        <div class="stat-num">190+</div>
+        <div class="stat-label">Active Jurisdictions</div>
+      </div>
+      <div>
+        <div class="stat-num">∅</div>
+        <div class="stat-label">Public Disclosures</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANDATE -->
+  <section id="services">
+    <div class="section-tag">Areas of Engagement</div>
+    <h2 class="section-heading">THREE PILLARS.<br>NO ELABORATION.</h2>
+    <p style="max-width:500px;color:var(--muted);font-size:0.92rem;line-height:1.65;">
+      Meridian does not advertise. What follows is provided as a courtesy to parties who already know why they are here.
+    </p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <div class="service-title">Strategic Influence</div>
+        <p class="service-desc">We facilitate outcomes in environments where conventional channels are insufficient. The nature of these outcomes is determined on a case-by-case basis and is not subject to external review.</p>
+        <span class="service-tag">Discreet · Multi-Sector · Consequential</span>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <div class="service-title">Capital Positioning</div>
+        <p class="service-desc">Meridian moves significant sums across structures that most institutions have not encountered. We do not discuss fees, timelines, or counterparties. If this requires clarification, this service is not for you.</p>
+        <span class="service-tag">Sovereign · Private · Unlisted</span>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <div class="service-title">Information Brokerage</div>
+        <p class="service-desc">Certain decisions require access to certain information. We bridge that gap for a select number of principals annually. Selection criteria are internal. The waitlist is not open.</p>
+        <span class="service-tag">Vetted · Asymmetric · Proprietary</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROTOCOL -->
+  <section id="how">
+    <div class="section-tag">The Protocol</div>
+    <h2 class="section-heading">HOW WE ENGAGE.<br>BROADLY SPEAKING.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div>
+          <div class="step-title">You Are Referred</div>
+          <p class="step-desc">Meridian does not accept cold contact. A qualifying principal within our network must attest to your relevance before any engagement begins. This person is known to us.</p>
+        </div>
+        <div class="step-badge">By Referral Only</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div>
+          <div class="step-title">Your Situation Is Reviewed</div>
+          <p class="step-desc">A desk within Meridian assesses your matter against active priorities. Most submissions are declined. Those that proceed do so without explanation of the criteria applied.</p>
+        </div>
+        <div class="step-badge">Internal Review</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div>
+          <div class="step-title">Terms Are Extended</div>
+          <p class="step-desc">If your matter is accepted, terms will be delivered through a channel we select. Terms are non-negotiable. Acceptance implies full understanding, whether or not full understanding has been achieved.</p>
+        </div>
+        <div class="step-badge">Non-Negotiable</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div>
+          <div class="step-title">The Matter Is Resolved</div>
+          <p class="step-desc">Meridian handles what it agrees to handle. We do not provide updates during the process. When it is done, you will know. We do not follow up.</p>
+        </div>
+        <div class="step-badge">Outcomes Guaranteed</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY MERIDIAN -->
+  <section id="why">
+    <div class="two-col">
+      <div>
+        <div class="section-tag">Why Meridian</div>
+        <h2 class="big-quote">WE DON'T SEEK<br>ATTENTION. WE<br><em>ALREADY HAVE IT.</em></h2>
+      </div>
+      <div>
+        <p style="color:var(--muted);font-size:0.92rem;line-height:1.7;margin-bottom:1rem;">
+          Meridian was established as a quiet arm of the Topaz Holdings structure to handle matters that fall outside conventional frameworks. Our principals have included governments, generational family offices, and a number of entities whose names you would recognize but which we are not at liberty to confirm.
+        </p>
+        <ul class="why-list">
+          <li>We have operated continuously across seven decades without a single public incident.</li>
+          <li>Our network spans 190+ jurisdictions. Our physical address is not listed anywhere.</li>
+          <li>We do not issue press releases, attend conferences, or accept awards.</li>
+          <li>Topaz Holdings' executive committee oversees Meridian directly. The committee is not named publicly.</li>
+          <li>Outcomes are handled efficiently. We have no interest in your gratitude, only your compliance with the terms.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPAZ BANNER -->
+  <div class="topaz-strip">
+    <div>
+      <h3>A TOPAZ HOLDINGS DIVISION — CLASSIFICATION: RESTRICTED</h3>
+      <p>Meridian is one of several operations within the Topaz Holdings structure. The others are not listed here. Topaz Holdings itself maintains a limited public presence by design.</p>
+    </div>
+    <a href="https://topaz-holdings-group.pages.dev/" target="_blank">Parent Entity →</a>
+  </div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-tag">Inquiry</div>
+    <h2 class="section-heading">WE ARE<br>LISTENING.</h2>
+    <p style="max-width:420px;margin:1.2rem auto 0;color:var(--muted);font-size:0.9rem;line-height:1.65;">
+      Inquiries are received, reviewed, and either acted upon or not. Acknowledgment of receipt is not guaranteed. Do not send the same inquiry twice.
+    </p>
+    <br>
+    <a href="mailto:contact@topaz-holdings-group.pages.dev" class="contact-email">inquiries@meridian-division.internal</a>
+    <p class="contact-note">This address is monitored. Response times are indefinite. <strong style="color:var(--white);">Do not call.</strong></p>
+    <div style="margin-top:2.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="#contact" class="btn-primary">Submit Inquiry</a>
+      <a href="https://topaz-holdings-group.pages.dev/" class="btn-outline" target="_blank">Topaz Holdings →</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">MERIDI<span>AN</span></div>
+    <div class="footer-copy">© 2026 Meridian Division · A Topaz Holdings Operation · Location Undisclosed</div>
+    <div class="footer-links">
+      <a href="#services">Mandate</a>
+      <a href="#how">Protocol</a>
+      <a href="#contact">Inquiry</a>
+      <a href="https://topaz-holdings-group.pages.dev/" target="_blank">Topaz Holdings</a>
+    </div>
+  </footer>
+
+</body>
+</html>
